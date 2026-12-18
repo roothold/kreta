@@ -7,74 +7,152 @@
 <title>Kreta website and app concepts</title>
 <link rel="icon" href="concepts/kreta-badge.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500&family=Nunito:wght@400;700;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=GFS+Didot&family=Newsreader:opsz,wght@6..72,400;6..72,500&family=Nunito:wght@400;600;700;800&display=swap">
 <style>
-:root{--blue:#0B4F86;--ivory:#FBF3E6;--ink:#0E2238;--muted:#45546A;--tan:#DB6E22}
+:root{--blue:#0B4F86;--deep:#08365C;--ivory:#FBF3E6;--sand:#F3E7D3;--honey:#C9A24A;--tan:#DB6E22;--tanL:#E8894A;--olive:#5A7230;--ink:#0E2238;--muted:#45546A;--out:cubic-bezier(.23,1,.32,1)}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--ivory);color:var(--ink);font:17px/1.6 Nunito,system-ui,sans-serif}
-h1,h2{font-family:Newsreader,Georgia,serif;font-weight:400;letter-spacing:-.02em;line-height:1.08;margin:0;color:var(--blue)}
-h1{font-size:clamp(40px,6vw,72px)}
-h2{font-size:clamp(28px,3.4vw,40px);margin-bottom:8px}
-a{color:var(--blue)}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--ivory);color:var(--ink);font:17px/1.6 Nunito,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:Newsreader,Georgia,serif;font-weight:400;letter-spacing:-.02em;line-height:1.05;margin:0}
+h2{font-size:clamp(36px,4.6vw,60px)}
+p{margin:0}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--tan);outline-offset:3px}
 .wrap{max-width:1240px;margin:0 auto;padding:0 24px}
-header{padding:48px 0 56px}
-header .logo{display:flex;align-items:center;gap:10px;margin-bottom:40px;font-weight:800;color:var(--blue)}
-header .logo img{width:40px;height:40px}
-header p.lede{max-width:56ch;margin:18px 0 28px;font-size:19px}
-.btn{display:inline-flex;align-items:center;min-height:52px;padding:0 28px;border-radius:999px;background:var(--blue);color:var(--ivory);font-weight:800;text-decoration:none}
-.btn:focus-visible,a:focus-visible{outline:3px solid var(--tan);outline-offset:3px}
+.btn{display:inline-flex;align-items:center;min-height:52px;padding:0 26px;border-radius:999px;font-weight:800;text-decoration:none;background:var(--ivory);color:var(--blue);transition:transform .12s ease}
+.btn:active{transform:scale(.97)}
 .note{font-size:14px;color:var(--muted)}
-section{padding:56px 0;border-top:1px solid #E6DCC9}
-section>.wrap>p{max-width:62ch;margin-bottom:28px}
-.grid{display:grid;gap:28px;align-items:start}
-.web{grid-template-columns:minmax(0,3fr) minmax(0,1fr)}
-.app{grid-template-columns:repeat(auto-fill,minmax(170px,1fr))}
-.notes{grid-template-columns:repeat(auto-fill,minmax(260px,1fr))}
-figure{margin:0}
-figure a{display:block;border-radius:18px;overflow:hidden;background:#fff;box-shadow:0 10px 30px rgba(14,34,56,.1);transition:transform .15s ease}
-figure a:hover{transform:translateY(-2px)}
-figure img{display:block;width:100%;height:auto}
-.tall a{max-height:900px}
-figcaption{margin-top:10px;font-weight:800;font-size:15px}
-figcaption span{display:block;font-weight:400;color:var(--muted)}
-footer{padding:40px 0 64px;border-top:1px solid #E6DCC9}
-@media(max-width:760px){.web{grid-template-columns:1fr}.tall a{max-height:640px}}
-@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
 <body>
-<header>
+
+<style>
+.hero{background:var(--blue);color:var(--ivory);position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;background:url(concepts/pattern.svg) 0 0/420px;opacity:.12}
+.hero .wrap{position:relative;display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:48px;align-items:center;padding-block:40px 96px}
+.top{grid-column:1/-1;display:flex;align-items:center;gap:12px;font-weight:800;margin-bottom:28px}
+.top svg{width:44px;height:44px}
+.top span{font-size:22px;letter-spacing:.01em}
+.hero h1{font-size:clamp(46px,6.4vw,88px)}
+.hero p.lede{font-size:19px;max-width:36ch;margin:22px 0 30px;color:#DCE6F0}
+.hero nav{display:flex;flex-wrap:wrap;gap:10px}
+.hero nav a.ghost{background:transparent;color:var(--ivory);box-shadow:inset 0 0 0 2px rgba(251,243,230,.6)}
+.devices{position:relative;aspect-ratio:1.25/1}
+.browser{position:absolute;left:0;top:4%;width:88%;border-radius:14px;overflow:hidden;background:#fff;box-shadow:0 40px 90px rgba(0,0,0,.35);transform:perspective(1600px) rotateY(-9deg) rotateX(3deg);transform-origin:left center}
+.browser .bar{height:30px;background:#EDE5D7;display:flex;align-items:center;gap:6px;padding:0 12px}
+.browser .bar i{width:10px;height:10px;border-radius:50%;background:#D3C7B2}
+.browser img{display:block;width:100%}
+.phone{border-radius:42px;background:#0B1A2B;padding:9px;box-shadow:0 30px 70px rgba(0,0,0,.35)}
+.phone img{display:block;width:100%;border-radius:34px}
+.devices .phone{position:absolute;right:0;bottom:-2%;width:31%;animation:rise .9s var(--out) .2s both}
+@keyframes rise{from{transform:translateY(40px);opacity:0}}
+@media(max-width:860px){.hero .wrap{grid-template-columns:1fr;padding-bottom:64px}.devices{margin-top:8px}}
+</style>
+<header class="hero">
 <div class="wrap">
-<div class="logo"><img src="concepts/kreta-badge.svg" alt=""> kreta</div>
+<div class="top"><svg viewBox="82 36 116 116" aria-hidden="true"><circle cx="140" cy="94" r="58" fill="#FBF3E6"/><g fill="none" stroke="#0B4F86" stroke-linecap="round"><path d="M100 120Q142 126 178 106" stroke-width="13"/><path d="M108 98Q142 104 170 88" stroke-width="12"/><path d="M117 78Q140 82 160 70" stroke-width="10"/><path d="M136 68C158 68 162 46 148 44C136 43 134 55 142 55" stroke-width="7"/></g></svg><span>kreta</span></div>
+<div>
 <h1>Website and app concepts</h1>
-<p class="lede">The proposed kretaswirl.com homepage and the My Kreta app. Start with the working prototype, then look through each screen at full size.</p>
-<a class="btn" href="prototype/">Open the working prototype</a>
-<p class="note" style="margin-top:14px">Works on a phone too. In the prototype, "Open the app full screen" shows the app on its own.</p>
+<p class="lede">The proposed kretaswirl.com homepage and the My Kreta app, for review before anything is built.</p>
+<nav aria-label="Sections"><a class="btn" href="#web">See the website</a><a class="btn ghost" href="#app">See the app</a></nav>
+</div>
+<div class="devices" aria-hidden="true">
+<div class="browser"><div class="bar"><i></i><i></i><i></i></div><img src="concepts/Main-hero.jpg" alt=""></div>
+<div class="phone"><img src="concepts/MyKretaHome.jpg" alt=""></div>
+</div>
 </div>
 </header>
 
-<section aria-labelledby="w">
+<style>
+.palette{padding:88px 0 72px}
+.palette h2{color:var(--blue);margin-bottom:12px}
+.palette .intro{max-width:58ch;margin-bottom:36px}
+.sw{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px}
+.sw div{border-radius:20px;overflow:hidden;background:#fff;box-shadow:0 1px 0 rgba(14,34,56,.06)}
+.sw i{display:block;height:110px}
+.sw p{padding:12px 14px 16px;font-size:14px;color:var(--muted)}
+.sw b{display:block;color:var(--ink);font-size:16px}
+.sw code{font:700 13px Nunito,sans-serif;color:var(--ink)}
+.rules{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:40px}
+.rules div{border-top:3px solid var(--tan);padding-top:14px}
+.rules b{display:block;font-family:Newsreader,serif;font-weight:400;font-size:24px;color:var(--blue);margin-bottom:4px}
+@media(max-width:900px){.sw{grid-template-columns:repeat(3,minmax(0,1fr))}.rules{grid-template-columns:1fr}}
+@media(max-width:520px){.sw{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<section class="palette" aria-labelledby="ph">
 <div class="wrap">
-<h2 id="w">Website</h2>
-<p>The desktop homepage and the same page on a phone. Select a screen to see it at full size.</p>
-<div class="grid web">
-<figure class="tall"><a href="concepts/Main.jpg"><img src="concepts/Main-thumb.jpg" alt="Desktop homepage concept" loading="lazy"></a><figcaption>Desktop homepage<span>1440 px wide</span></figcaption></figure>
-<figure class="tall"><a href="concepts/Mobile.jpg"><img src="concepts/Mobile-thumb.jpg" alt="Mobile homepage concept" loading="lazy"></a><figcaption>Mobile homepage<span>390 px wide</span></figcaption></figure>
+<h2 id="ph">One strong blue, a quiet ground, a warm note.</h2>
+<p class="intro">Aegean and Strained Ivory carry every screen. Tangerine is the warm note, saved for the few things a guest should notice.</p>
+<div class="sw" id="sw"></div>
+<div class="rules">
+<div><b>Blue and ivory everywhere</b>Grounds, type, buttons and the ribbon pattern. Nothing else competes with them.</div>
+<div><b>Tangerine for what matters</b>Prices, rewards progress, the selected item and step numbers. Large type only on ivory, never body text.</div>
+<div><b>A lighter tangerine on blue</b>On Aegean grounds the warm note lightens to #E8894A so large numbers and progress bars stay easy to read.</div>
 </div>
 </div>
 </section>
 
-<section aria-labelledby="a">
+<style>
+#web{padding:88px 0;background:var(--sand)}
+#web h2{color:var(--blue);margin-bottom:12px}
+#web .intro{max-width:58ch;margin-bottom:40px}
+.webgrid{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:40px;align-items:start}
+.frame{border-radius:16px;overflow:hidden;background:#fff;box-shadow:0 30px 70px rgba(14,34,56,.16)}
+.frame .bar{height:34px;background:#EDE5D7;display:flex;align-items:center;gap:6px;padding:0 14px;font-size:12px;color:var(--muted)}
+.frame .bar i{width:10px;height:10px;border-radius:50%;background:#D3C7B2}
+.frame .bar span{margin-left:12px;background:#fff;border-radius:999px;padding:2px 14px}
+.scroller{height:min(78vh,820px);overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin}
+.scroller img{display:block;width:100%}
+.mob .phone .scroller{height:min(70vh,660px);border-radius:34px}
+.cap{margin-top:14px;font-weight:800}
+.cap span{display:block;font-weight:400;color:var(--muted);font-size:15px}
+@media(max-width:900px){.webgrid{grid-template-columns:1fr}.mob{max-width:340px}}
+</style>
+<section id="web" aria-labelledby="wh">
 <div class="wrap">
-<h2 id="a">My Kreta app</h2>
-<p>Join or continue as a guest, choose a cup, make it yours, then show one code at the counter.</p>
-<div class="grid app" id="apps"></div>
+<h2 id="wh">The website</h2>
+<p class="intro">A guest finds their swirl in three taps, sees each cup up close, and learns how every cup is made. Scroll inside each screen to read the whole page.</p>
+<div class="webgrid">
+<figure style="margin:0"><div class="frame"><div class="bar"><i></i><i></i><i></i><span>kretaswirl.com</span></div><div class="scroller" tabindex="0" aria-label="Desktop homepage, scrollable"><img src="concepts/Main-web.jpg" alt="Desktop homepage concept: hero, Find your swirl, the five cups, how every cup is made, four ingredients from Crete, Measure is best, My Kreta and visit."></div></div><figcaption class="cap">Desktop homepage<span><a href="concepts/Main.jpg">Open full size</a></span></figcaption></figure>
+<figure class="mob" style="margin:0"><div class="phone"><div class="scroller" tabindex="0" aria-label="Mobile homepage, scrollable"><img src="concepts/Mobile.jpg" alt="Mobile homepage concept, the same page arranged for a phone."></div></div><figcaption class="cap">On a phone<span><a href="concepts/Mobile.jpg">Open full size</a></span></figcaption></figure>
+</div>
 </div>
 </section>
 
+<style>
+#app{background:var(--blue);color:var(--ivory);padding:96px 0 88px;position:relative;overflow:hidden}
+#app::before{content:"";position:absolute;inset:0 0 auto;height:340px;background:url(concepts/pattern.svg) 0 0/420px;opacity:.14}
+#app .wrap{position:relative}
+#app .intro{max-width:58ch;margin:12px 0 40px;color:#DCE6F0}
+.row{display:flex;gap:28px;overflow-x:auto;scroll-snap-type:x mandatory;padding:8px 24px 28px;margin:0 -24px;scrollbar-width:thin}
+.row figure{flex:0 0 250px;margin:0;scroll-snap-align:start}
+.row .phone{box-shadow:0 24px 50px rgba(0,0,0,.35)}
+.row figcaption{margin-top:16px}
+.row figcaption b{display:block;font-family:Newsreader,serif;font-weight:400;font-size:24px;color:var(--ivory)}
+.row figcaption span{display:block;color:#C9D6E3;font-size:15px}
+.row figcaption em{font-style:normal;font-family:Newsreader,serif;color:var(--tanL);font-size:20px;margin-right:8px}
+.ctl{display:flex;gap:10px;margin-top:8px}
+.ctl button{width:48px;height:48px;border-radius:50%;border:0;background:var(--ivory);color:var(--blue);font-size:22px;font-weight:800;cursor:pointer;transition:transform .12s ease}
+.ctl button:active{transform:scale(.94)}
+</style>
+<section id="app" aria-labelledby="ah">
+<div class="wrap">
+<h2 id="ah">The My Kreta app</h2>
+<p class="intro">Join or carry on as a guest, choose a cup, make it yours, and show one code at the counter to pay, collect and earn rewards.</p>
+<div class="row" id="row" tabindex="0" aria-label="App screens, in order"></div>
+<div class="ctl"><button id="prev" aria-label="Previous screen">‹</button><button id="next" aria-label="Next screen">›</button></div>
+</div>
+</section>
 
+<style>
+footer{padding:48px 0 64px}
+footer .wrap{display:grid;gap:10px}
+footer .gr{font-family:"GFS Didot",serif;font-size:34px;color:var(--blue)}
+</style>
 <footer>
 <div class="wrap">
+<p class="gr" lang="el">Μέτρον ἄριστον <span class="note" lang="en" style="font-family:Nunito,sans-serif;font-size:15px">Measure is best.</span></p>
 <p class="note">Concept renders showing packaging direction. Final artwork will be redrawn with Kreta's approved swirl.</p>
 <p class="note">Prices shown are estimates and are subject to change based on the final menu, ingredients and availability of supplies. Names, orders and rewards in the app screens are sample content.</p>
 </div>
@@ -82,14 +160,15 @@ footer{padding:40px 0 64px;border-top:1px solid #E6DCC9}
 
 <script>
 {
-  const fig = ([f, t, s]) => `<figure><a href="concepts/${f}.jpg"><img src="concepts/${f}-thumb.jpg" alt="${t}" loading="lazy"></a><figcaption>${t}${s ? `<span>${s}</span>` : ''}</figcaption></figure>`;
-  document.getElementById('apps').innerHTML = [
-    ['MyKretaJoin', 'Welcome', 'Join or continue as a guest'],
-    ['MyKretaHome', 'Home', 'Saved swirls and rewards'],
-    ['MyKretaMenu', 'Menu', 'Five cups'],
-    ['MyKretaBuild', 'Make it yours', 'Size and toppings'],
-    ['MyKretaOrders', 'My Kreta', 'Profile and orders'],
-    ['MyKretaCode', 'My code', 'Scan at the counter']].map(fig).join('');
+  const $ = s => document.querySelector(s);
+  const SW = [['Aegean', '#0B4F86', 'Logo, pattern, headings'], ['Strained Ivory', '#FBF3E6', 'Grounds and cups'], ['Tangerine', '#DB6E22', 'Prices and key numbers on ivory'], ['Tangerine on blue', '#E8894A', 'Numbers and progress on Aegean'], ['Thyme Honey', '#C9A24A', 'Small accents'], ['Olive Leaf', '#5A7230', 'Leaves only']];
+  $('#sw').innerHTML = SW.map(([n, h, r]) => `<div><i style="background:${h}${h === '#FBF3E6' ? ';box-shadow:inset 0 0 0 1px #E6DCC9' : ''}"></i><p><b>${n}</b><code>${h}</code><br>${r}</p></div>`).join('');
+  const APP = [['MyKretaJoin', 'Welcome', 'Join, or continue as a guest.'], ['MyKretaHome', 'Home', 'Saved swirls and the next free swirl.'], ['MyKretaMenu', 'Menu', 'Five cups, one topping in each.'], ['MyKretaBuild', 'Make it yours', 'Size, a second topping, a name.'], ['MyKretaOrders', 'My Kreta', 'Rewards, birthday swirl, recent orders.'], ['MyKretaCode', 'My code', 'One scan at the counter.']];
+  $('#row').innerHTML = APP.map(([f, t, s], i) => `<figure><a class="phone" href="concepts/${f}.jpg" style="display:block"><img src="concepts/${f}.jpg" alt="${t} screen" loading="lazy"></a><figcaption><b><em>${i + 1}</em>${t}</b><span>${s}</span></figcaption></figure>`).join('');
+  const row = $('#row'), step = () => row.querySelector('figure').offsetWidth + 28;
+  $('#prev').addEventListener('click', () => row.scrollBy({ left: -step(), behavior: 'smooth' }));
+  $('#next').addEventListener('click', () => row.scrollBy({ left: step(), behavior: 'smooth' }));
+  row.addEventListener('keydown', e => { if (e.key === 'ArrowRight') { e.preventDefault(); row.scrollBy({ left: step() }); } if (e.key === 'ArrowLeft') { e.preventDefault(); row.scrollBy({ left: -step() }); } });
 }
 </script>
 </body>

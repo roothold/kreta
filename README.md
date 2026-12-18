@@ -4,13 +4,12 @@ Website and app concepts for Kreta, greek frozen yogurt swirls.
 
 ## What's here
 
-- `index.html`: the concept gallery, with every website and app screen at full size.
-- `prototype/`: the working prototype of the homepage and the My Kreta app. Scrolling pulls the swirl, the quiz and menu change a live 3D cup, and the app builds a cup, places an order and shows a pickup code.
-- `concepts/`: full-size images of each screen (`*.jpg`) and smaller previews (`*-thumb.jpg`).
+- `index.html`: the concept showcase: the colour system, the website on desktop and phone, and the six My Kreta app screens.
+- `concepts/`: full-size images of each screen.
 
 ## Viewing it
 
-The site is static, so GitHub Pages can host it. In the repository's settings, open **Pages** and set the source to **Deploy from a branch**, branch `main`, folder `/ (root)`. The gallery is then at the Pages address and the prototype at `/prototype/`.
+The site is static, so GitHub Pages can host it. In the repository's settings, open **Pages** and set the source to **Deploy from a branch**, branch `main`, folder `/ (root)`.
 
 To view it on your own computer, serve the folder with any static server, for example:
 
@@ -18,7 +17,7 @@ To view it on your own computer, serve the folder with any static server, for ex
 python3 -m http.server 8000
 ```
 
-Then open http://localhost:8000. three.js and the fonts load from public CDNs.
+Then open http://localhost:8000. Fonts load from Google Fonts.
 
 ## Notes
 
