@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="pre">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -26,10 +26,61 @@ a{color:inherit}
 </style>
 </head>
 <body>
+<style>
+#curtain{position:fixed;inset:0;z-index:50;background:var(--blue);display:grid;place-items:center;cursor:pointer;clip-path:inset(0 0 0 0);transition:clip-path 1s cubic-bezier(.77,0,.175,1)}
+#curtain.up{clip-path:inset(0 0 100% 0)}
+#curtain .mark{display:grid;justify-items:center;gap:18px;transition:transform 1s cubic-bezier(.77,0,.175,1),opacity .6s ease}
+#curtain.up .mark{transform:translateY(-40vh);opacity:0}
+#curtain svg{width:min(34vw,180px);height:auto}
+#curtain circle{transform-origin:140px 94px;transform:scale(0);animation:pop .7s var(--out) .15s forwards}
+#curtain path{stroke-dasharray:var(--l);stroke-dashoffset:var(--l);animation:draw .55s var(--out) forwards}
+#curtain path:nth-child(1){animation-delay:.6s}#curtain path:nth-child(2){animation-delay:.8s}#curtain path:nth-child(3){animation-delay:1s}#curtain path:nth-child(4){animation-delay:1.2s;animation-duration:.6s}
+#curtain .word{font:800 30px Nunito,sans-serif;color:var(--ivory);letter-spacing:.02em;opacity:0;transform:translateY(10px);animation:show .6s var(--out) 1.5s forwards}
+#curtain .sub{font:400 16px Nunito,sans-serif;color:#C9D6E3;opacity:0;animation:show .6s var(--out) 1.7s forwards}
+@keyframes pop{to{transform:scale(1)}}
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes show{to{opacity:1;transform:none}}
+.js-off #curtain{display:none}
+</style>
+<div id="curtain" aria-hidden="true"><div class="mark"><svg viewBox="82 36 116 116"><circle cx="140" cy="94" r="58" fill="#FBF3E6"/><g fill="none" stroke="#0B4F86" stroke-linecap="round"><path d="M100 120Q142 126 178 106" stroke-width="13"/><path d="M108 98Q142 104 170 88" stroke-width="12"/><path d="M117 78Q140 82 160 70" stroke-width="10"/><path d="M136 68C158 68 162 46 148 44C136 43 134 55 142 55" stroke-width="7"/></g></svg><span class="word">kreta</span><span class="sub">website and app concepts</span></div></div>
 
 <style>
+.pre .hero h1 .ln{transform:translateY(110%)}
+.hero h1 .ln{display:block;overflow:hidden}
+.hero h1 .ln span{display:block;transition:transform 1s var(--out)}
+.pre .hero h1 .ln span{transform:translateY(110%)}
+.hero h1 .ln:nth-child(2) span{transition-delay:.1s}
+.hero .lede,.hero nav,.top{transition:opacity .8s var(--out),transform .8s var(--out)}
+.hero .lede{transition-delay:.35s}.hero nav{transition-delay:.5s}
+.pre .hero .lede,.pre .hero nav,.pre .top{opacity:0;transform:translateY(16px)}
+.browser{transition:transform 1.4s var(--out) .2s,opacity 1s var(--out) .2s}
+.pre .browser{transform:perspective(1600px) rotateY(-38deg) rotateX(8deg) translateX(18%);opacity:0}
+.devices .phone{animation:none;transition:transform 1.1s var(--out) .75s,opacity .8s var(--out) .75s}
+.pre .devices .phone{transform:translateY(60px) rotate(4deg);opacity:0}
+.hero::before{transition:transform 2.4s var(--out),opacity 2.4s var(--out)}
+.pre .hero::before{transform:scale(1.12);opacity:0}
+/* palette: colours fill upward one after another */
+.sw i{transform-origin:50% 100%;transition:transform .7s var(--out)}
+.sw div:nth-child(2) i{transition-delay:.08s}.sw div:nth-child(3) i{transition-delay:.16s}.sw div:nth-child(4) i{transition-delay:.24s}.sw div:nth-child(5) i{transition-delay:.32s}.sw div:nth-child(6) i{transition-delay:.4s}
+.wait .sw i{transform:scaleY(0)}
+.rules div{border-top:0;position:relative}
+.rules div::before{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:var(--tan);transform-origin:0 50%;transition:transform .9s var(--out) .5s}
+.rules div:nth-child(2)::before{transition-delay:.65s}.rules div:nth-child(3)::before{transition-delay:.8s}
+.wait .rules div::before{transform:scaleX(0)}
+/* website: frames slide together from either side */
+.webgrid>figure{transition:transform 1s var(--out),opacity .8s var(--out)}
+.webgrid>figure.mob{transition-delay:.18s}
+.wait .webgrid>figure:first-child{transform:translateX(-60px);opacity:0}
+.wait .webgrid>figure.mob{transform:translateX(60px);opacity:0}
+/* app: screens deal in from the right */
+.row figure{transition:transform .9s var(--out),opacity .7s var(--out)}
+.wait .row figure{transform:translateX(120px) rotate(3deg);opacity:0}
+.row figure:nth-child(1){transition-delay:0.00s}.row figure:nth-child(2){transition-delay:0.09s}.row figure:nth-child(3){transition-delay:0.18s}.row figure:nth-child(4){transition-delay:0.27s}.row figure:nth-child(5){transition-delay:0.36s}.row figure:nth-child(6){transition-delay:0.45s}
+@media (prefers-reduced-motion:reduce){#curtain{display:none}}
+</style>
+<style>
 .hero{background:var(--blue);color:var(--ivory);position:relative;overflow:hidden}
-.hero::before{content:"";position:absolute;inset:0;background:url(concepts/pattern.svg) 0 0/420px;opacity:.12}
+.hero::before{content:"";position:absolute;inset:0 0 0 38%;background:url(concepts/pattern.svg) 30% 40%/1100px;opacity:.09;-webkit-mask-image:linear-gradient(90deg,transparent,#000 45%);mask-image:linear-gradient(90deg,transparent,#000 45%)}
 .hero .wrap{position:relative;display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:48px;align-items:center;padding-block:40px 96px}
 .top{grid-column:1/-1;display:flex;align-items:center;gap:12px;font-weight:800;margin-bottom:28px}
 .top svg{width:44px;height:44px}
@@ -53,7 +104,7 @@ a{color:inherit}
 <div class="wrap">
 <div class="top"><svg viewBox="82 36 116 116" aria-hidden="true"><circle cx="140" cy="94" r="58" fill="#FBF3E6"/><g fill="none" stroke="#0B4F86" stroke-linecap="round"><path d="M100 120Q142 126 178 106" stroke-width="13"/><path d="M108 98Q142 104 170 88" stroke-width="12"/><path d="M117 78Q140 82 160 70" stroke-width="10"/><path d="M136 68C158 68 162 46 148 44C136 43 134 55 142 55" stroke-width="7"/></g></svg><span>kreta</span></div>
 <div>
-<h1>Website and app concepts</h1>
+<h1><span class="ln"><span>Website and</span></span><span class="ln"><span>app concepts</span></span></h1>
 <p class="lede">The proposed kretaswirl.com homepage and the My Kreta app, for review before anything is built.</p>
 <nav aria-label="Sections"><a class="btn" href="#web">See the website</a><a class="btn ghost" href="#app">See the app</a></nav>
 </div>
@@ -80,7 +131,7 @@ a{color:inherit}
 @media(max-width:900px){.sw{grid-template-columns:repeat(3,minmax(0,1fr))}.rules{grid-template-columns:1fr}}
 @media(max-width:520px){.sw{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
-<section class="palette" aria-labelledby="ph">
+<section class="palette wait" aria-labelledby="ph">
 <div class="wrap">
 <h2 id="ph">One strong blue, a quiet ground, a warm note.</h2>
 <p class="intro">Aegean and Strained Ivory carry every screen. Tangerine is the warm note, saved for the few things a guest should notice.</p>
@@ -109,7 +160,7 @@ a{color:inherit}
 .cap span{display:block;font-weight:400;color:var(--muted);font-size:15px}
 @media(max-width:900px){.webgrid{grid-template-columns:1fr}.mob{max-width:340px}}
 </style>
-<section id="web" aria-labelledby="wh">
+<section id="web" class="wait" aria-labelledby="wh">
 <div class="wrap">
 <h2 id="wh">The website</h2>
 <p class="intro">A guest finds their swirl in three taps, sees each cup up close, and learns how every cup is made. Scroll inside each screen to read the whole page.</p>
@@ -122,7 +173,7 @@ a{color:inherit}
 
 <style>
 #app{background:var(--blue);color:var(--ivory);padding:96px 0 88px;position:relative;overflow:hidden}
-#app::before{content:"";position:absolute;inset:0 0 auto;height:340px;background:url(concepts/pattern.svg) 0 0/420px;opacity:.14}
+#app::before{content:"";position:absolute;inset:0 0 auto 45%;height:420px;background:url(concepts/pattern.svg) 60% 20%/1000px;opacity:.07;-webkit-mask-image:linear-gradient(90deg,transparent,#000 50%);mask-image:linear-gradient(90deg,transparent,#000 50%)}
 #app .wrap{position:relative}
 #app .intro{max-width:58ch;margin:12px 0 40px;color:#DCE6F0}
 .row{display:flex;gap:28px;overflow-x:auto;scroll-snap-type:x mandatory;padding:8px 24px 28px;margin:0 -24px;scrollbar-width:thin}
@@ -136,7 +187,7 @@ a{color:inherit}
 .ctl button{width:48px;height:48px;border-radius:50%;border:0;background:var(--ivory);color:var(--blue);font-size:22px;font-weight:800;cursor:pointer;transition:transform .12s ease}
 .ctl button:active{transform:scale(.94)}
 </style>
-<section id="app" aria-labelledby="ah">
+<section id="app" class="wait" aria-labelledby="ah">
 <div class="wrap">
 <h2 id="ah">The My Kreta app</h2>
 <p class="intro">Join or carry on as a guest, choose a cup, make it yours, and show one code at the counter to pay, collect and earn rewards.</p>
@@ -165,6 +216,26 @@ footer .gr{font-family:"GFS Didot",serif;font-size:34px;color:var(--blue)}
   $('#sw').innerHTML = SW.map(([n, h, r]) => `<div><i style="background:${h}${h === '#FBF3E6' ? ';box-shadow:inset 0 0 0 1px #E6DCC9' : ''}"></i><p><b>${n}</b><code>${h}</code><br>${r}</p></div>`).join('');
   const APP = [['MyKretaJoin', 'Welcome', 'Join, or continue as a guest.'], ['MyKretaHome', 'Home', 'Saved swirls and the next free swirl.'], ['MyKretaMenu', 'Menu', 'Five cups, one topping in each.'], ['MyKretaBuild', 'Make it yours', 'Size, a second topping, a name.'], ['MyKretaOrders', 'My Kreta', 'Rewards, birthday swirl, recent orders.'], ['MyKretaCode', 'My code', 'One scan at the counter.']];
   $('#row').innerHTML = APP.map(([f, t, s], i) => `<figure><a class="phone" href="concepts/${f}.jpg" style="display:block"><img src="concepts/${f}.jpg" alt="${t} screen" loading="lazy"></a><figcaption><b><em>${i + 1}</em>${t}</b><span>${s}</span></figcaption></figure>`).join('');
+
+  // the unveil: draw the swirl, lift the curtain, then bring the hero in
+  const root = document.documentElement, cur = $('#curtain');
+  const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  cur.querySelectorAll('path').forEach(p => p.style.setProperty('--l', Math.ceil(p.getTotalLength() + 2)));
+  let opened = false;
+  const open = () => { if (opened) return; opened = true; cur.classList.add('up'); setTimeout(() => root.classList.remove('pre'), 350); setTimeout(() => cur.remove(), 1300); };
+  if (RM) { cur.remove(); root.classList.remove('pre'); } else { setTimeout(open, 2500); cur.addEventListener('click', open); addEventListener('keydown', open, { once: true }); }
+  // each section reveals once, when it comes into view
+  const io = new IntersectionObserver(es => es.forEach(e => { if (!e.isIntersecting) return; e.target.classList.remove('wait'); io.unobserve(e.target); if (e.target.id === 'web') preview(); }), { threshold: .2 });
+  document.querySelectorAll('.wait').forEach(el => RM ? el.classList.remove('wait') : io.observe(el));
+  // the desktop page scrolls itself once, gently, to show there is more inside; any touch stops it
+  function preview() {
+    if (RM) return;
+    const sc = document.querySelector('#web .scroller'); let stop = false, t0;
+    ['wheel', 'pointerdown', 'touchstart', 'keydown'].forEach(ev => sc.addEventListener(ev, () => { stop = true; }, { passive: true }));
+    const end = Math.min(900, sc.scrollHeight - sc.clientHeight);
+    const step = t => { if (stop) return; t0 ??= t; const k = Math.min(1, (t - t0 - 900) / 3200); if (k > 0) sc.scrollTop = end * (k < .5 ? 4 * k ** 3 : 1 - (-2 * k + 2) ** 3 / 2); if (k < 1) requestAnimationFrame(step); };
+    requestAnimationFrame(step);
+  }
   const row = $('#row'), step = () => row.querySelector('figure').offsetWidth + 28;
   $('#prev').addEventListener('click', () => row.scrollBy({ left: -step(), behavior: 'smooth' }));
   $('#next').addEventListener('click', () => row.scrollBy({ left: step(), behavior: 'smooth' }));
