@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Kreta website and app concepts</title>
+<link rel="icon" href="concepts/kreta-badge.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500&family=Nunito:wght@400;700;800&display=swap">
+<style>
+:root{--blue:#0B4F86;--ivory:#FBF3E6;--ink:#0E2238;--muted:#45546A;--tan:#DB6E22}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--ivory);color:var(--ink);font:17px/1.6 Nunito,system-ui,sans-serif}
+h1,h2{font-family:Newsreader,Georgia,serif;font-weight:400;letter-spacing:-.02em;line-height:1.08;margin:0;color:var(--blue)}
+h1{font-size:clamp(40px,6vw,72px)}
+h2{font-size:clamp(28px,3.4vw,40px);margin-bottom:8px}
+a{color:var(--blue)}
+.wrap{max-width:1240px;margin:0 auto;padding:0 24px}
+header{padding:48px 0 56px}
+header .logo{display:flex;align-items:center;gap:10px;margin-bottom:40px;font-weight:800;color:var(--blue)}
+header .logo img{width:40px;height:40px}
+header p.lede{max-width:56ch;margin:18px 0 28px;font-size:19px}
+.btn{display:inline-flex;align-items:center;min-height:52px;padding:0 28px;border-radius:999px;background:var(--blue);color:var(--ivory);font-weight:800;text-decoration:none}
+.btn:focus-visible,a:focus-visible{outline:3px solid var(--tan);outline-offset:3px}
+.note{font-size:14px;color:var(--muted)}
+section{padding:56px 0;border-top:1px solid #E6DCC9}
+section>.wrap>p{max-width:62ch;margin-bottom:28px}
+.grid{display:grid;gap:28px;align-items:start}
+.web{grid-template-columns:minmax(0,3fr) minmax(0,1fr)}
+.app{grid-template-columns:repeat(auto-fill,minmax(170px,1fr))}
+.notes{grid-template-columns:repeat(auto-fill,minmax(260px,1fr))}
+figure{margin:0}
+figure a{display:block;border-radius:18px;overflow:hidden;background:#fff;box-shadow:0 10px 30px rgba(14,34,56,.1);transition:transform .15s ease}
+figure a:hover{transform:translateY(-2px)}
+figure img{display:block;width:100%;height:auto}
+.tall a{max-height:900px}
+figcaption{margin-top:10px;font-weight:800;font-size:15px}
+figcaption span{display:block;font-weight:400;color:var(--muted)}
+footer{padding:40px 0 64px;border-top:1px solid #E6DCC9}
+@media(max-width:760px){.web{grid-template-columns:1fr}.tall a{max-height:640px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+<div class="wrap">
+<div class="logo"><img src="concepts/kreta-badge.svg" alt=""> kreta</div>
+<h1>Website and app concepts</h1>
+<p class="lede">The proposed kretaswirl.com homepage and the My Kreta app. Start with the working prototype, then look through each screen at full size.</p>
+<a class="btn" href="prototype/">Open the working prototype</a>
+<p class="note" style="margin-top:14px">Works on a phone too. In the prototype, "Open the app full screen" shows the app on its own.</p>
+</div>
+</header>
+
+<section aria-labelledby="w">
+<div class="wrap">
+<h2 id="w">Website</h2>
+<p>The desktop homepage and the same page on a phone. Select a screen to see it at full size.</p>
+<div class="grid web">
+<figure class="tall"><a href="concepts/Main.jpg"><img src="concepts/Main-thumb.jpg" alt="Desktop homepage concept" loading="lazy"></a><figcaption>Desktop homepage<span>1440 px wide</span></figcaption></figure>
+<figure class="tall"><a href="concepts/Mobile.jpg"><img src="concepts/Mobile-thumb.jpg" alt="Mobile homepage concept" loading="lazy"></a><figcaption>Mobile homepage<span>390 px wide</span></figcaption></figure>
+</div>
+</div>
+</section>
+
+<section aria-labelledby="a">
+<div class="wrap">
+<h2 id="a">My Kreta app</h2>
+<p>Join or continue as a guest, choose a cup, make it yours, then show one code at the counter.</p>
+<div class="grid app" id="apps"></div>
+</div>
+</section>
+
+
+<footer>
+<div class="wrap">
+<p class="note">Concept renders showing packaging direction. Final artwork will be redrawn with Kreta's approved swirl.</p>
+<p class="note">Prices shown are estimates and are subject to change based on the final menu, ingredients and availability of supplies. Names, orders and rewards in the app screens are sample content.</p>
+</div>
+</footer>
+
+<script>
+{
+  const fig = ([f, t, s]) => `<figure><a href="concepts/${f}.jpg"><img src="concepts/${f}-thumb.jpg" alt="${t}" loading="lazy"></a><figcaption>${t}${s ? `<span>${s}</span>` : ''}</figcaption></figure>`;
+  document.getElementById('apps').innerHTML = [
+    ['MyKretaJoin', 'Welcome', 'Join or continue as a guest'],
+    ['MyKretaHome', 'Home', 'Saved swirls and rewards'],
+    ['MyKretaMenu', 'Menu', 'Five cups'],
+    ['MyKretaBuild', 'Make it yours', 'Size and toppings'],
+    ['MyKretaOrders', 'My Kreta', 'Profile and orders'],
+    ['MyKretaCode', 'My code', 'Scan at the counter']].map(fig).join('');
+}
+</script>
+</body>
+</html>
